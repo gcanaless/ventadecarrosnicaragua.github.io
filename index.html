@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venta de Autos</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0d6efd, #6610f2);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    .login-container {
+      width: 320px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      padding: 20px;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      color: #0d6efd;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 10px;
+      background: #0d6efd;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .login-container button:hover {
+      background: #0b5ed7;
+    }
+
+    .catalogo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 30px;
+    }
+
+    .auto {
+      background: white;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+      overflow: hidden;
+    }
+
+    .auto:hover {
+      transform: translateY(-5px);
+    }
+
+    .auto img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .info {
+      padding: 15px;
+    }
+
+    .info h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .precio {
+      font-size: 18px;
+      color: #0d6efd;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #0d6efd;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚗 Venta de Autos Premium</h1>
+    <p>Encuentra el auto de tus sueños al mejor precio</p>
+  </header>
+
+  <div class="login-container" id="login">
+    <h2>Iniciar Sesión</h2>
+    <input type="text" id="usuario" placeholder="Usuario" required>
+    <input type="password" id="password" placeholder="Contraseña" required>
+    <button onclick="iniciarSesion()">Ingresar</button>
+  </div>
+
+  <section class="catalogo" id="catalogo" style="display: none;">
+    <div class="auto">
+      <img src="https://cdn.motor1.com/images/mgl/PZ7J1/s3/2021-tesla-model-3.jpg" alt="Tesla Model 3">
+      <div class="info">
+        <h3>Tesla Model 3</h3>
+        <p>Eléctrico, autonomía de 500 km, 2023</p>
+        <p class="precio">$39,990</p>
+      </div>
+    </div>
+
+    <div class="auto">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/58/Ford_Mustang_GT_2018.jpg" alt="Ford Mustang GT">
+      <div class="info">
+        <h3>Ford Mustang GT</h3>
+        <p>Motor V8, 450 HP, 2022</p>
+        <p class="precio">$45,500</p>
+      </div>
+    </div>
+
+    <div class="auto">
+      <img src="https://cdn.motor1.com/images/mgl/2y33o/s3/2023-bmw-m3-cs.jpg" alt="BMW M3">
+      <div class="info">
+        <h3>BMW M3</h3>
+        <p>Motor Twin-Turbo, 503 HP, 2023</p>
+        <p class="precio">$72,800</p>
+      </div>
+    </div>
+
+    <div class="auto">
+      <img src="https://cdn.motor1.com/images/mgl/WL7nE/s3/2023-audi-rs7-performance.jpg" alt="Audi RS7">
+      <div class="info">
+        <h3>Audi RS7</h3>
+        <p>Motor V8, 591 HP, tracción total</p>
+        <p class="precio">$118,000</p>
+      </div>
+    </div>
+
+    <div class="auto">
+      <img src="https://cdn.motor1.com/images/mgl/mk2bx/s3/2023-toyota-supra.jpg" alt="Toyota Supra">
+      <div class="info">
+        <h3>Toyota Supra</h3>
+        <p>Motor 3.0L Turbo, 382 HP</p>
+        <p class="precio">$55,200</p>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2025 Venta de Autos Premium | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    function iniciarSesion() {
+      const usuario = document.getElementById('usuario').value;
+      const password = document.getElementById('password').value;
+
+      // Usuarios de ejemplo (puedes cambiarlos)
+      const usuariosValidos = {
+        "admin": "1234",
+        "cliente": "autos2025"
+      };
+
+      if (usuariosValidos[usuario] === password) {
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('catalogo').style.display = 'flex';
+      } else {
+        alert("Usuario o contraseña incorrectos");
+      }
+    }
+  </script>
+</body>
+</html>
